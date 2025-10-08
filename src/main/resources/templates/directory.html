@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<title>Система управления картами</title>
+<head>
+  <meta charset="UTF-8">
+  <title>Система управления картами</title>
+
+  <style type="text/css">
+    .tg {
+      border-collapse: collapse;
+      border-spacing: 0;
+      border-color: #ccc;
+    }
+
+    .tg td {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      padding: 10px 5px;
+      border-style: solid;
+      border-width: 1px;
+      overflow: hidden;
+      word-break: normal;
+      border-color: #ccc;
+      color: #333;
+      background-color: #fff;
+    }
+
+    .tg th {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: normal;
+      padding: 10px 5px;
+      border-style: solid;
+      border-width: 1px;
+      overflow: hidden;
+      word-break: normal;
+      border-color: #ccc;
+      color: #333;
+      background-color: #f0f0f0;
+    }
+
+    .tg .tg-4eph {
+      background-color: #f9f9f9
+    }
+  </style>
+</head>
+<body>
+
+<h1>Список карт</h1>
+
+<table class="tg">
+  <tr>
+
+    <th width="120">Дата создания</th>
+    <th width="120">Срок действия</th>
+    <th width="120">Номер карты</th>
+    <th width="120" >Статус</th>
+    <th width="120">Баланс карты</th>
+    <th width="120">Пользователь карты</th>
+
+  </tr>
+
+  <tr th:each="card : ${cardList}">
+    <td th:text="${card.createdDate}"></td>
+    <td th:text="${card.expiryDate}"></td>
+    <td th:text="${card.numberOfCard}"></td>
+    <td th:text="${card.status}"></td>
+    <td th:text="${card.balanceOfCard}"></td>
+    <td th:text="${card.user}"></td>
+
+  </tr>
+
+</table>
+<form action="/authHome" method="get">
+  <button type="submit">На главную страницу</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<meta charset="UTF-8">
+<title>Обновление списка задач</title>
+</head>
+<body>
+<form th:action="@{/cardUpdate}" th:object="${card}" method="post">
+
+<!--  <label for= "createdDate" >Дата создания карты</label>-->
+<!--  <input type="text" th:field="*{createdDate}" id="createdDate" placeholder="Дата создания">-->
+<!--  <br/>-->
+  <input type="hidden" name="cardId" th:value="${card.cardId}" />
+  <label for= "expiryDate" >Срок действия</label>
+  <input type="date" th:field="*{expiryDate}" id="expiryDate" placeholder="Срок действия">
+  <br/>
+  <label for= "numberOfCard" >Номер карты</label>
+  <input type="text" th:field="*{numberOfCard}" id="numberOfCard" placeholder="Номер карты">
+  <br/>
+  <label for= "status" >Статус</label>
+  <input type="text" th:field="*{status}" id="status" placeholder="Статус">
+  <br/>
+  <label for= "balanceOfCard" >Баланс карты</label>
+  <input type="number" th:field="*{balanceOfCard}" id="balanceOfCard" placeholder="Баланс карты">
+  <br/>
+
+   <button type="submit">Сохранить</button>
+</form>
+</body>
+</html>
+
+
+
